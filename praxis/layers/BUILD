@@ -16,8 +16,8 @@
 # Description:
 #   Praxis layers. The public API is defined in __init__.py.
 
-load("//praxis:praxis.bzl", "pytype_strict_test")
 load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
+load("//third_party/bazel_rules/rules_python/python:py_test.bzl", "py_test")
 load("//praxis:build-visibility.bzl", "JAX_VISIBILITY")
 
 licenses(["notice"])
@@ -80,9 +80,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "activations_test",
     srcs = ["activations_test.py"],
+    type_checking = True,
     deps = [
         ":activations",
         # Implicit absl.testing.absltest dependency.
@@ -164,10 +165,11 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "grouped_query_attention_test",
     srcs = ["grouped_query_attention_test.py"],
     env = {"XLA_FLAGS": "--xla_force_host_platform_device_count=4"},
+    type_checking = True,
     deps = [
         ":grouped_query_attention",
         # Implicit absl.testing.absltest dependency.
@@ -225,9 +227,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "chunk_test",
     srcs = ["chunk_test.py"],
+    type_checking = True,
     deps = [
         ":chunk",
         # Implicit absl.testing.absltest dependency.
@@ -267,10 +270,11 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "einsum_test",
     size = "large",
     srcs = ["einsum_test.py"],
+    type_checking = True,
     deps = [
         ":einsum",
         # Implicit absl.testing.absltest dependency.
@@ -471,11 +475,12 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "ssm_transformers_test",
     size = "large",
     srcs = ["ssm_transformers_test.py"],
     shard_count = 20,
+    type_checking = True,
     deps = [
         ":attentions",
         ":ssm_transformers",
@@ -505,9 +510,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "stats_test",
     srcs = ["stats_test.py"],
+    type_checking = True,
     deps = [
         ":stats",
         # Implicit absl.testing.absltest dependency.
@@ -578,9 +584,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "repeats_test",
     srcs = ["repeats_test.py"],
+    type_checking = True,
     deps = [
         ":linears",
         ":repeats",
@@ -646,9 +653,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "spectrum_augmenter_test",
     srcs = ["spectrum_augmenter_test.py"],
+    type_checking = True,
     deps = [
         ":spectrum_augmenter",
         # Implicit absl.testing.absltest dependency.
@@ -690,9 +698,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "vanillanets_test",
     srcs = ["vanillanets_test.py"],
+    type_checking = True,
     deps = [
         ":poolings",
         ":vanillanets",
@@ -746,9 +755,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "adapters_test",
     srcs = ["adapters_test.py"],
+    type_checking = True,
     deps = [
         ":adapters",
         ":normalizations",
@@ -768,9 +778,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "conformers_test",
     srcs = ["conformers_test.py"],
+    type_checking = True,
     deps = [
         ":attentions",
         ":conformers",
@@ -865,9 +876,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "vits_test",
     srcs = ["vits_test.py"],
+    type_checking = True,
     deps = [
         ":activations",
         ":embedding_softmax",
@@ -886,10 +898,11 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "attentions_test",
     srcs = ["attentions_test.py"],
     shard_count = 2,
+    type_checking = True,
     deps = [
         ":attentions",
         # Implicit absl.logging dependency.
@@ -908,9 +921,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "augmentations_test",
     srcs = ["augmentations_test.py"],
+    type_checking = True,
     deps = [
         ":augmentations",
         # Implicit absl.logging dependency.
@@ -924,9 +938,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "bregman_test",
     srcs = ["bregman_test.py"],
+    type_checking = True,
     deps = [
         ":bregman",
         # Implicit absl.testing.absltest dependency.
@@ -941,9 +956,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "ctc_objectives_test",
     srcs = ["ctc_objectives_test.py"],
+    type_checking = True,
     deps = [
         ":objectives",
         # Implicit absl.testing.absltest dependency.
@@ -959,10 +975,11 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "embedding_softmax_test",
     srcs = ["embedding_softmax_test.py"],
     shard_count = 2,
+    type_checking = True,
     deps = [
         ":embedding_softmax",
         # Implicit absl.logging dependency.
@@ -980,9 +997,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "frnn_test",
     srcs = ["frnn_test.py"],
+    type_checking = True,
     deps = [
         ":frnn",
         ":rnn_cell",
@@ -998,9 +1016,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "linears_test",
     srcs = ["linears_test.py"],
+    type_checking = True,
     deps = [
         ":activations",
         ":linears",
@@ -1022,10 +1041,11 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "shared_layers_test",
     srcs = ["shared_layers_test.py"],
     tags = ["fast_and_reliable_fiddle_integration_test"],
+    type_checking = True,
     deps = [
         ":linears",
         # Implicit absl.logging dependency.
@@ -1040,10 +1060,11 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "models_test",
     srcs = ["models_test.py"],
     shard_count = 4,
+    type_checking = True,
     deps = [
         ":attentions",
         ":embedding_softmax",
@@ -1070,9 +1091,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "ngrammer_test",
     srcs = ["ngrammer_test.py"],
+    type_checking = True,
     deps = [
         ":bregman",
         ":ngrammer",
@@ -1090,9 +1112,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "normalizations_test",
     srcs = ["normalizations_test.py"],
+    type_checking = True,
     deps = [
         ":convolutions",
         ":normalizations",
@@ -1113,7 +1136,7 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "pipeline_gpu_test",
     srcs = ["pipeline_test.py"],
     main = "pipeline_test.py",
@@ -1142,9 +1165,10 @@ pytype_strict_test(
 
 # Internal pipeline_test.
 
-pytype_strict_test(
+py_test(
     name = "poolings_test",
     srcs = ["poolings_test.py"],
+    type_checking = True,
     deps = [
         ":poolings",
         # Implicit absl.testing.absltest dependency.
@@ -1161,9 +1185,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "quantizer_test",
     srcs = ["quantizer_test.py"],
+    type_checking = True,
     deps = [
         ":quantizer",
         # Implicit absl.testing.absltest dependency.
@@ -1177,9 +1202,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "quantizer_objectives_test",
     srcs = ["quantizer_objectives_test.py"],
+    type_checking = True,
     deps = [
         ":objectives",
         # Implicit absl.testing.absltest dependency.
@@ -1190,9 +1216,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "rnn_cell_test",
     srcs = ["rnn_cell_test.py"],
+    type_checking = True,
     deps = [
         ":rnn_cell",
         # Implicit absl.testing.absltest dependency.
@@ -1209,9 +1236,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "ssm_test",
     srcs = ["ssm_test.py"],
+    type_checking = True,
     deps = [
         ":ssm",
         # Implicit absl.logging dependency.
@@ -1228,9 +1256,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "stochastics_test",
     srcs = ["stochastics_test.py"],
+    type_checking = True,
     deps = [
         ":stochastics",
         # Implicit absl.logging dependency.
@@ -1243,9 +1272,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "sequential_test",
     srcs = ["sequential_test.py"],
+    type_checking = True,
     deps = [
         ":sequential",
         # Implicit absl.testing.absltest dependency.
@@ -1259,11 +1289,12 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "transformers_test",
     size = "large",
     srcs = ["transformers_test.py"],
     shard_count = 20,
+    type_checking = True,
     deps = [
         ":activations",
         ":attentions",
@@ -1287,11 +1318,12 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "transformer_models_test",
     size = "large",
     srcs = ["transformer_models_test.py"],
     shard_count = 8,
+    type_checking = True,
     deps = [
         ":attentions",
         ":embedding_softmax",
@@ -1316,11 +1348,12 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "transformer_models_encoder_decoder_test",
     size = "large",
     srcs = ["transformer_models_encoder_decoder_test.py"],
     shard_count = 48,
+    type_checking = True,
     deps = [
         ":embedding_softmax",
         ":ngrammer",
@@ -1353,9 +1386,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "flax_adapter_test",
     srcs = ["flax_adapter_test.py"],
+    type_checking = True,
     deps = [
         ":flax_adapter",
         ":normalizations",
@@ -1414,9 +1448,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "multi_query_attention_test",
     srcs = ["multi_query_attention_test.py"],
+    type_checking = True,
     deps = [
         ":attentions",
         ":multi_query_attention",
@@ -1434,10 +1469,11 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "convolutions_test",
     srcs = ["convolutions_test.py"],
     shard_count = 10,
+    type_checking = True,
     deps = [
         ":activations",
         ":convolutions",
@@ -1471,9 +1507,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "searchable_test",
     srcs = ["searchable_test.py"],
+    type_checking = True,
     deps = [
         ":linears",
         ":searchable",

@@ -14,11 +14,11 @@
 # limitations under the License.
 
 load("//praxis:build-visibility.bzl", "JAX_VISIBILITY")
+load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
 
 # Description:
 #   video related layers. The public API is defined in __init__.py.
-load("//praxis:praxis.bzl", "pytype_strict_test")
-load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
+load("//third_party/bazel_rules/rules_python/python:py_test.bzl", "py_test")
 
 package(default_visibility = JAX_VISIBILITY)
 
@@ -42,11 +42,12 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "enc_dec_3dcnn_test",
     srcs = [
         "enc_dec_3dcnn_test.py",
     ],
+    type_checking = True,
     deps = [
         ":enc_dec_3dcnn",
         # Implicit absl.logging dependency.
@@ -73,11 +74,12 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "losses_test",
     srcs = [
         "losses_test.py",
     ],
+    type_checking = True,
     deps = [
         ":losses",
         ":vqvae",
@@ -107,11 +109,12 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "quantizer_test",
     srcs = [
         "quantizer_test.py",
     ],
+    type_checking = True,
     deps = [
         ":quantizer",
         # Implicit absl.testing.absltest dependency.
@@ -145,11 +148,12 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "vqvae_test",
     srcs = [
         "vqvae_test.py",
     ],
+    type_checking = True,
     deps = [
         ":quantizer",
         ":vqvae",

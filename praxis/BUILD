@@ -19,8 +19,8 @@
 # Internal license-related bzl load
 load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
 load("//praxis:build-visibility.bzl", "JAX_VISIBILITY")
-load("//praxis:praxis.bzl", "pytype_strict_test")
 load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
+load("//third_party/bazel_rules/rules_python/python:py_test.bzl", "py_test")
 
 package(default_visibility = JAX_VISIBILITY)
 
@@ -233,9 +233,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "optimizer_prefix_vectorization_test",
     srcs = ["optimizer_prefix_vectorization_test.py"],
+    type_checking = True,
     deps = [
         ":base_layer",
         ":optimizer_prefix_vectorization",
@@ -301,9 +302,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "pytypes_test",
     srcs = ["pytypes_test.py"],
+    type_checking = True,
     deps = [
         ":base_layer",
         ":pytypes",
@@ -406,9 +408,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "asserts_test",
     srcs = ["asserts_test.py"],
+    type_checking = True,
     deps = [
         ":asserts",
         ":py_utils",
@@ -421,10 +424,11 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "base_hyperparams_test",
     srcs = ["base_hyperparams_test.py"],
     tags = ["fast_and_reliable_fiddle_integration_test"],
+    type_checking = True,
     deps = [
         ":base_hyperparams",
         ":base_layer",
@@ -440,9 +444,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "base_input_test",
     srcs = ["base_input_test.py"],
+    type_checking = True,
     deps = [
         ":base_hyperparams",
         ":base_input",
@@ -463,10 +468,11 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "base_layer_test",
     srcs = ["base_layer_test.py"],
     tags = ["fast_and_reliable_fiddle_integration_test"],
+    type_checking = True,
     deps = [
         ":base_hyperparams",
         ":base_layer",
@@ -480,9 +486,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "beam_search_test",
     srcs = ["beam_search_test.py"],
+    type_checking = True,
     deps = [
         ":base_layer",
         ":beam_search",
@@ -500,9 +507,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "decoder_utils_test",
     srcs = ["decoder_utils_test.py"],
+    type_checking = True,
     deps = [
         ":base_model",
         ":decoder_utils",
@@ -516,9 +524,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "flat_beam_search_test",
     srcs = ["flat_beam_search_test.py"],
+    type_checking = True,
     deps = [
         ":flat_beam_search",
         ":test_utils",
@@ -529,9 +538,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "optimizers_test",
     srcs = ["optimizers_test.py"],
+    type_checking = True,
     deps = [
         ":base_layer",
         ":optimizers",
@@ -548,9 +558,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "py_utils_test",
     srcs = ["py_utils_test.py"],
+    type_checking = True,
     deps = [
         ":base_layer",
         ":py_utils",
@@ -564,9 +575,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "sample_decode_test",
     srcs = ["sample_decode_test.py"],
+    type_checking = True,
     deps = [
         ":base_layer",
         ":base_model",
@@ -584,9 +596,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "schedules_test",
     srcs = ["schedules_test.py"],
+    type_checking = True,
     deps = [
         ":schedules",
         ":test_utils",
@@ -599,9 +612,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "token_samplers_test",
     srcs = ["token_samplers_test.py"],
+    type_checking = True,
     deps = [
         ":py_utils",
         ":test_utils",
@@ -613,10 +627,11 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "pax_fiddle_test",
     srcs = ["pax_fiddle_test.py"],
     tags = ["fast_and_reliable_fiddle_integration_test"],
+    type_checking = True,
     deps = [
         ":base_hyperparams",
         ":base_layer",
@@ -646,9 +661,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "trees_test",
     srcs = ["trees_test.py"],
+    type_checking = True,
     deps = [
         ":base_layer",
         ":pytypes",

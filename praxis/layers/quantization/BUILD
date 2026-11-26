@@ -16,8 +16,8 @@
 # Description:
 #   Quantization related layers. The public API is defined in __init__.py.
 
-load("//praxis:praxis.bzl", "pytype_strict_test")
 load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
+load("//third_party/bazel_rules/rules_python/python:py_test.bzl", "py_test")
 load("//praxis:build-visibility.bzl", "JAX_VISIBILITY")
 
 licenses(["notice"])
@@ -67,9 +67,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "quantize_test",
     srcs = ["quantize_test.py"],
+    type_checking = True,
     deps = [
         ":layers",
         ":quantization_hparams",
@@ -107,9 +108,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "attentions_test",
     srcs = ["attentions_test.py"],
+    type_checking = True,
     deps = [
         ":attentions",
         ":quantization_hparams",
@@ -137,9 +139,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "attention_projection_ptq_test",
     srcs = ["tests/attention_projection_ptq_test.py"],
+    type_checking = True,
     deps = [
         ":attentions",
         ":quantization_hparams",
@@ -155,9 +158,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "attention_projection_fq_test",
     srcs = ["tests/attention_projection_fq_test.py"],
+    type_checking = True,
     deps = [
         ":attentions",
         ":quantization_hparams",
@@ -174,9 +178,10 @@ pytype_strict_test(
 )
 
 # TODO(dhchoi) simplify test
-pytype_strict_test(
+py_test(
     name = "attention_projection_aqt_test",
     srcs = ["tests/attention_projection_aqt_test.py"],
+    type_checking = True,
     deps = [
         ":attentions",
         ":quantization_hparams",
@@ -192,9 +197,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "combined_qkv_projection_ptq_test",
     srcs = ["tests/combined_qkv_projection_ptq_test.py"],
+    type_checking = True,
     deps = [
         ":attentions",
         ":quantization_hparams",
@@ -210,9 +216,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "combined_qkv_projection_fq_test",
     srcs = ["tests/combined_qkv_projection_fq_test.py"],
+    type_checking = True,
     deps = [
         ":attentions",
         ":quantization_hparams",
@@ -228,9 +235,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "combined_qkv_projection_aqt_test",
     srcs = ["tests/combined_qkv_projection_aqt_test.py"],
+    type_checking = True,
     deps = [
         ":attentions",
         ":quantization_hparams",
@@ -261,9 +269,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "convolutions_test",
     srcs = ["convolutions_test.py"],
+    type_checking = True,
     deps = [
         ":convolutions",
         ":operations",
@@ -280,10 +289,11 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "dotproduct_attention_aqt_test",
     srcs = ["tests/dotproduct_attention_aqt_test.py"],
     shard_count = 30,
+    type_checking = True,
     deps = [
         ":attentions",
         ":quantization_hparams",
@@ -300,9 +310,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "linear_ptq_test",
     srcs = ["tests/linear_ptq_test.py"],
+    type_checking = True,
     deps = [
         ":linears",
         ":quantization_hparams",
@@ -330,9 +341,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "conformers_test",
     srcs = ["conformers_test.py"],
+    type_checking = True,
     deps = [
         ":conformers",
         ":quantization_hparams",
@@ -368,9 +380,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "linears_test",
     srcs = ["linears_test.py"],
+    type_checking = True,
     deps = [
         ":linears",
         ":operations",
@@ -400,9 +413,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "einsum_test",
     srcs = ["einsum_test.py"],
+    type_checking = True,
     deps = [
         ":einsum",
         # Implicit absl.testing.absltest dependency.
@@ -433,9 +447,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "multi_query_attention_test",
     srcs = ["multi_query_attention_test.py"],
+    type_checking = True,
     deps = [
         ":multi_query_attention",
         ":quantization_hparams",
@@ -453,9 +468,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "one_headed_attention_projection_aqt_test",
     srcs = ["tests/one_headed_attention_projection_aqt_test.py"],
+    type_checking = True,
     deps = [
         ":multi_query_attention",
         ":quantization_hparams",
@@ -492,9 +508,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "embedding_softmax_test",
     srcs = ["embedding_softmax_test.py"],
+    type_checking = True,
     deps = [
         ":layers",
         ":quantization_hparams",
@@ -526,9 +543,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "ngrammer_test",
     srcs = ["ngrammer_test.py"],
+    type_checking = True,
     deps = [
         ":layers",
         ":quantization_hparams",
@@ -561,9 +579,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "operations_test",
     srcs = ["operations_test.py"],
+    type_checking = True,
     deps = [
         ":operations",
         ":quantization_hparams",
@@ -581,9 +600,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "quantization_test",
     srcs = ["quantization_test.py"],
+    type_checking = True,
     deps = [
         ":linears",
         ":operations",
@@ -610,9 +630,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "optimization_test",
     srcs = ["optimization_test.py"],
+    type_checking = True,
     deps = [
         ":optimization",
         # Implicit absl.testing.absltest dependency.
@@ -642,9 +663,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "quantizer_test",
     srcs = ["quantizer_test.py"],
+    type_checking = True,
     deps = [
         ":quantizer",
         # Implicit absl.testing.absltest dependency.
@@ -726,9 +748,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "overflow_check_test",
     srcs = ["overflow_check_test.py"],
+    type_checking = True,
     deps = [
         ":layers",
         ":overflow_check",
@@ -745,9 +768,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "utils_test",
     srcs = ["utils_test.py"],
+    type_checking = True,
     deps = [
         ":utils",
         # Implicit absl.testing.absltest dependency.
@@ -760,9 +784,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "automl_select_test",
     srcs = ["automl_select_test.py"],
+    type_checking = True,
     deps = [
         ":automl_select",
         ":quantization_hparams",
@@ -776,9 +801,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "searchable_test",
     srcs = ["searchable_test.py"],
+    type_checking = True,
     deps = [
         ":quantization_hparams",
         ":searchable",

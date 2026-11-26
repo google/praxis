@@ -17,8 +17,8 @@
 #   Sparsity related layers. The public API is defined in __init__.py.
 
 load("//praxis:build-visibility.bzl", "JAX_VISIBILITY")
-load("//praxis:praxis.bzl", "pytype_strict_test")
 load("//third_party/bazel_rules/rules_python/python:py_library.bzl", "py_library")
+load("//third_party/bazel_rules/rules_python/python:py_test.bzl", "py_test")
 
 package(default_visibility = JAX_VISIBILITY)
 
@@ -45,9 +45,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "sparsity_test",
     srcs = ["sparsity_test.py"],
+    type_checking = True,
     deps = [
         ":sparsity",
         ":sparsity_hparams",
@@ -69,9 +70,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "linears_test",
     srcs = ["linears_test.py"],
+    type_checking = True,
     deps = [
         ":sparsity_hparams",
         ":sparsity_modes",
@@ -89,9 +91,10 @@ pytype_strict_test(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "attentions_test",
     srcs = ["attentions_test.py"],
+    type_checking = True,
     deps = [
         ":sparsity_hparams",
         ":sparsity_modes",
@@ -123,9 +126,10 @@ py_library(
     ],
 )
 
-pytype_strict_test(
+py_test(
     name = "sparsifier_test",
     srcs = ["sparsifier_test.py"],
+    type_checking = True,
     deps = [
         ":sparsifier",
         ":sparsity_hparams",
